@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>广州一日游攻略 | 周六 · 坪洲出发</title>
+<style>
+:root {
+  --primary: #3B8C8C;
+  --primary-light: #E8F4F4;
+  --accent: #E07A5F;
+  --accent-light: #FDF0EC;
+  --teal: #3B8C8C;
+  --teal-light: #E8F4F4;
+  --sage: #6B8F71;
+  --sage-light: #EDF3ED;
+  --slate: #5B7B9A;
+  --slate-light: #EDF2F7;
+  --plum: #8B7EC8;
+  --plum-light: #F0EEF8;
+  --gray-50: #F8F8F6;
+  --gray-100: #EEEEEC;
+  --gray-200: #D8D8D4;
+  --gray-400: #999;
+  --gray-600: #666;
+  --gray-800: #2D2D2D;
+  --radius: 12px;
+  --shadow: 0 1px 8px rgba(0,0,0,0.04);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-800);
+  line-height: 1.6;
+  padding-bottom: 80px;
+  -webkit-text-size-adjust: 100%;
+}
+
+.header {
+  background: #fff;
+  color: var(--gray-800);
+  padding: 20px 20px 16px;
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--gray-100);
+}
+.header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+.header p { font-size: 13px; color: var(--gray-400); margin-top: 2px; }
+.header .meta { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.header .meta span {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+.stats-bar .stat { text-align: center; border-right: 1px solid var(--gray-100); }
+.stats-bar .stat:last-child { border-right: none; }
+.stats-bar .stat-val { font-size: 18px; font-weight: 700; color: var(--primary); }
+.stats-bar .stat-label { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+
+.route-map-section {
+  background: #fff;
+  padding: 16px;
+  margin: 0;
+}
+.route-map-section h2 { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--gray-600); }
+.map-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-100);
+  background: #FDFDFC;
+}
+
+.stations { padding: 8px 12px; }
+.station-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 1px solid var(--gray-100);
+}
+.station-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.station-header:active { background: var(--gray-50); }
+.station-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: #fff;
+  flex-shrink: 0;
+}
+.station-info { flex: 1; min-width: 0; }
+.station-name { font-size: 15px; font-weight: 600; }
+.station-time { font-size: 12px; color: var(--gray-400); }
+.station-district {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.station-toggle {
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-400);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.station-card.expanded .station-toggle { transform: rotate(180deg); }
+
+.station-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.station-card.expanded .station-body {
+  max-height: 2000px;
+}
+.station-body-inner {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.sub-section { margin-top: 12px; }
+.sub-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.sub-title .icon { font-size: 13px; }
+
+.food-item {
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-bottom: 6px;
+  border-left: 3px solid var(--sage);
+}
+.food-item.recommended { border-left-color: var(--primary); background: var(--primary-light); }
+.food-item .food-name { font-weight: 600; font-size: 13px; }
+.food-item .food-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 500;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.food-item .food-tag.tag-sugar { background: var(--sage-light); color: var(--sage); }
+.food-item .food-tag.tag-bread { background: var(--slate-light); color: var(--slate); }
+.food-item .food-tag.tag-soup { background: var(--plum-light); color: var(--plum); }
+.food-item .food-tag.tag-dessert { background: var(--plum-light); color: var(--plum); }
+.food-item .food-tag.tag-snack { background: var(--accent-light); color: var(--accent); }
+.food-item .food-tag.tag-special { background: var(--primary-light); color: var(--primary); }
+.food-item .food-specialty { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+.food-item .food-detail { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+
+.shop-item {
+  background: var(--accent-light);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-bottom: 6px;
+  border-left: 3px solid var(--accent);
+}
+.shop-item .shop-name { font-weight: 600; font-size: 13px; }
+.shop-item .shop-products { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+.shop-item .shop-detail { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+
+.tips {
+  background: var(--slate-light);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 13px;
+  color: var(--slate);
+  line-height: 1.7;
+}
+.tips strong { color: #3A5A7A; }
+
+.transport {
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--gray-600);
+}
+.transport .arrow { color: var(--primary); font-weight: 700; flex-shrink: 0; }
+
+.notes-area {
+  width: 100%;
+  border: 1px dashed var(--gray-200);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 12px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 48px;
+  color: var(--gray-800);
+  background: #FEFEFA;
+  transition: border-color 0.2s;
+}
+.notes-area:focus { outline: none; border-color: var(--primary); border-style: solid; }
+.notes-area::placeholder { color: var(--gray-200); }
+
+.souvenir-section {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 0 12px 16px;
+  padding: 14px;
+  border: 1px solid var(--gray-100);
+}
+.souvenir-section h2 { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--gray-600); }
+.souvenir-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.souvenir-card {
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 9px;
+  border: 1px solid var(--gray-100);
+}
+.souvenir-card .s-name { font-weight: 600; font-size: 12px; }
+.souvenir-card .s-product { font-size: 11px; color: var(--gray-600); margin-top: 2px; }
+.souvenir-card .s-where { font-size: 10px; color: var(--gray-400); margin-top: 1px; }
+.souvenir-card .s-price { font-size: 11px; color: var(--accent); font-weight: 600; margin-top: 3px; }
+
+.alert-banner {
+  background: #FFF8E1;
+  border: 1px solid #FFE082;
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin: 8px 12px;
+  font-size: 12px;
+  color: #795548;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.alert-banner .alert-icon { flex-shrink: 0; }
+
+.submit-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  padding: 10px 16px;
+  box-shadow: 0 -1px 8px rgba(0,0,0,0.05);
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+}
+.submit-bar button {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-expand { background: var(--gray-50); color: var(--gray-600); border: 1px solid var(--gray-200) !important; }
+.btn-submit { background: var(--primary); color: #fff; }
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+.modal-content h3 { font-size: 16px; margin-bottom: 10px; }
+.modal-content .edit-summary {
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+.modal-actions button {
+  flex: 1; padding: 11px; border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.btn-copy { background: var(--primary); color: #fff; }
+.btn-close { background: var(--gray-50); color: var(--gray-600); border: 1px solid var(--gray-200) !important; }
+
+.district-yx { background: var(--slate-light); color: var(--slate); }
+.district-lw { background: var(--sage-light); color: var(--sage); }
+.district-hz { background: var(--plum-light); color: var(--plum); }
+.num-yx { background: var(--slate); }
+.num-lw { background: var(--sage); }
+.num-hz { background: var(--plum); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>广州一日游攻略</h1>
+  <p>周六 · 深圳坪洲出发 · 和妈妈一起</p>
+  <div class="meta">
+    <span>8站行程</span>
+    <span>越秀 · 荔湾 · 海珠</span>
+    <span>约11小时</span>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-val">8</div><div class="stat-label">站</div></div>
+  <div class="stat"><div class="stat-val">5</div><div class="stat-label">糖水/甜品</div></div>
+  <div class="stat"><div class="stat-val">3</div><div class="stat-label">面包/烘焙</div></div>
+  <div class="stat"><div class="stat-val">4</div><div class="stat-label">特产手信</div></div>
+</div>
+
+<div class="alert-banner">
+  <span class="alert-icon">⚠️</span>
+  <div><strong>圣心大教堂周六14:00关门</strong>，已安排上午参观。需穿长裤/过膝裙，不能穿拖鞋、无袖上衣。</div>
+</div>
+
+<div class="route-map-section">
+  <h2>路线总览</h2>
+  <div class="map-container">
+    <svg viewBox="0 0 680 440" width="680" style="min-width:680px;display:block;">
+      <defs>
+        <style>
+          .map-title { font: 600 11px sans-serif; }
+          .map-label { font: 500 11px sans-serif; fill: #555; }
+          .map-time { font: 400 10px sans-serif; fill: #999; }
+          .map-district { font: 600 11px sans-serif; opacity: 0.7; }
+          .map-river { font: 400 10px sans-serif; fill: #3B8C8C; opacity: 0.5; }
+        </style>
+      </defs>
+
+      <rect x="20" y="30" width="280" height="195" rx="14" fill="#EDF3ED" opacity="0.5"/>
+      <text x="30" y="50" class="map-district" fill="#6B8F71">荔湾区</text>
+      <rect x="300" y="30" width="250" height="195" rx="14" fill="#EDF2F7" opacity="0.5"/>
+      <text x="310" y="50" class="map-district" fill="#5B7B9A">越秀区</text>
+      <rect x="170" y="295" width="330" height="130" rx="14" fill="#F0EEF8" opacity="0.5"/>
+      <text x="180" y="315" class="map-district" fill="#8B7EC8">海珠区</text>
+
+      <path d="M0 275 Q170 250 340 270 Q510 290 680 265" fill="none" stroke="#3B8C8C" stroke-width="2.5" opacity="0.3"/>
+      <text x="570" y="262" class="map-river">珠江</text>
+
+      <circle cx="150" cy="95" r="15" fill="#6B8F71"/>
+      <text x="150" y="99" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1</text>
+      <text x="150" y="122" text-anchor="middle" class="map-label">观绿茶居</text>
+      <text x="150" y="135" text-anchor="middle" class="map-time">9:00</text>
+
+      <circle cx="230" cy="95" r="15" fill="#6B8F71"/>
+      <text x="230" y="99" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">2</text>
+      <text x="230" y="122" text-anchor="middle" class="map-label">陈家祠</text>
+      <text x="230" y="135" text-anchor="middle" class="map-time">10:10</text>
+
+      <circle cx="360" cy="95" r="15" fill="#5B7B9A"/>
+      <text x="360" y="99" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">3</text>
+      <text x="360" y="122" text-anchor="middle" class="map-label">圣心大教堂</text>
+      <text x="360" y="135" text-anchor="middle" class="map-time">11:05</text>
+
+      <circle cx="460" cy="165" r="15" fill="#5B7B9A"/>
+      <text x="460" y="169" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">4</text>
+      <text x="475" y="160" class="map-label">粤海关</text>
+      <text x="475" y="173" class="map-time">12:00</text>
+      <circle cx="360" cy="165" r="12" fill="#5B7B9A" opacity="0.5"/>
+      <text x="345" y="169" class="map-label">沙面</text>
+
+      <circle cx="255" cy="165" r="15" fill="#6B8F71"/>
+      <text x="255" y="169" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">5</text>
+      <text x="255" y="190" text-anchor="middle" class="map-label">上下九</text>
+      <text x="255" y="203" text-anchor="middle" class="map-time">13:30</text>
+
+      <circle cx="510" cy="75" r="15" fill="#5B7B9A"/>
+      <text x="510" y="79" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">6</text>
+      <text x="545" y="72" class="map-label">大佛寺·北京路</text>
+      <text x="545" y="85" class="map-time">15:30</text>
+
+      <circle cx="445" cy="55" r="15" fill="#5B7B9A"/>
+      <text x="445" y="59" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">7</text>
+      <text x="445" y="40" text-anchor="middle" class="map-label">APM时代国际</text>
+      <text x="445" y="28" text-anchor="middle" class="map-time">17:15</text>
+
+      <circle cx="445" cy="355" r="15" fill="#8B7EC8"/>
+      <text x="445" y="359" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">8</text>
+      <text x="445" y="378" text-anchor="middle" class="map-label">广州塔夜景</text>
+      <text x="445" y="391" text-anchor="middle" class="map-time">19:00</text>
+
+      <rect x="26" y="210" width="96" height="36" rx="8" fill="#3B8C8C"/>
+      <text x="74" y="232" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">坪洲出发</text>
+      <text x="74" y="256" text-anchor="middle" font-size="10" fill="#999">8:00</text>
+
+      <rect x="350" y="405" width="110" height="28" rx="8" fill="#EEEEEC" stroke="#ccc" stroke-width="0.5"/>
+      <text x="405" y="423" text-anchor="middle" font-size="11" fill="#999">返回深圳 20:30</text>
+    </svg>
+  </div>
+</div>
+
+<div class="stations">
+
+  <div class="station-card expanded" id="s1">
+    <div class="station-header" onclick="toggleCard('s1')">
+      <div class="station-num num-lw">1</div>
+      <div class="station-info">
+        <div class="station-name">陈家祠附近 · 早餐 <span class="station-district district-lw">荔湾</span></div>
+        <div class="station-time">9:00 - 10:00</div>
+      </div>
+      <div class="station-toggle">▼</div>
+    </div>
+    <div class="station-body">
+      <div class="station-body-inner">
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🍜</span> 附近早餐</div>
+          <div class="food-item recommended">
+            <div class="food-name">观绿茶居 <span class="food-tag tag-snack">早茶</span> <span class="food-tag tag-special">推荐</span></div>
+            <div class="food-specialty">猪润烧卖 / 鸭脚扎 / 沙翁 / 蛋散 / 芋角 · 制作繁琐的传统点心 · 价格实惠 · 本地人常去</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">芳记小吃店 <span class="food-tag tag-snack">肠粉</span></div>
+            <div class="food-specialty">传统布拉肠粉 · 门口可看制作过程 · 快速吃完就逛</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">明记小吃店 <span class="food-tag tag-snack">云吞面</span></div>
+            <div class="food-specialty">云吞面 / 牛杂面 · 龙津东路783号 · 营业6:00-14:00 · 人均15元</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🚇</span> 如何到达</div>
+          <div class="transport"><span class="arrow">→</span><span>坪洲出发 → 高铁/城际到广州 → 地铁到陈家祠站 → 步行到达 · 全程约1小时</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🚶</span> 前往下一站</div>
+          <div class="transport"><span class="arrow">→</span><span>步行5分钟 → 陈家祠</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">✏️</span> 备注</div>
+          <textarea class="notes-area" data-station="1" placeholder="想换早餐？调整时间？写下想法..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="station-card" id="s2">
+    <div class="station-header" onclick="toggleCard('s2')">
+      <div class="station-num num-lw">2</div>
+      <div class="station-info">
+        <div class="station-name">陈家祠 <span class="station-district district-lw">荔湾</span></div>
+        <div class="station-time">10:10 - 10:50 · 岭南建筑艺术</div>
+      </div>
+      <div class="station-toggle">▼</div>
+    </div>
+    <div class="station-body">
+      <div class="station-body-inner">
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🏛</span> 看什么</div>
+          <div class="tips">广东民间工艺博物馆，岭南三大建筑之一。木雕、砖雕、石雕、灰塑极其精美，建议蹭导游讲解，逛40分钟足够。门票10元。</div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🍽</span> 附近美食</div>
+          <div class="food-item">
+            <div class="food-name">佳佳糖水 <span class="food-tag tag-sugar">糖水</span></div>
+            <div class="food-specialty">招牌：金牌芝麻糊 / 传统广东糖水</div>
+            <div class="food-detail">陈家祠美荔汇店 · 款式齐全</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">谊和西华食杂店 <span class="food-tag tag-snack">小吃</span></div>
+            <div class="food-specialty">招牌：奶茶1元起 / 咖喱鱼蛋 / 炸云吞</div>
+            <div class="food-detail">陈家祠站附近 · 地道西关风味</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🚶</span> 前往下一站</div>
+          <div class="transport"><span class="arrow">→</span><span>打车约10分钟 → 圣心大教堂（约2km）</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">✏️</span> 备注</div>
+          <textarea class="notes-area" data-station="2" placeholder="调整时间？添加想法..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="station-card" id="s3">
+    <div class="station-header" onclick="toggleCard('s3')">
+      <div class="station-num num-yx">3</div>
+      <div class="station-info">
+        <div class="station-name">圣心大教堂 <span class="station-district district-yx">越秀</span></div>
+        <div class="station-time">11:05 - 11:45 · ⚠️ 周六14:00关门</div>
+      </div>
+      <div class="station-toggle">▼</div>
+    </div>
+    <div class="station-body">
+      <div class="station-body-inner">
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">⛪</span> 看什么</div>
+          <div class="tips">全球四座全石结构哥特式教堂之一，媲美巴黎圣母院。彩窗+穹顶极美，适合拍照。免费参观。</div>
+        </div>
+        <div class="sub-section">
+          <div class="tips" style="background:#FFF8E1;color:#795548;"><strong>着装要求：</strong>长裤或过膝裙，不能穿拖鞋、无袖上衣。门口可能查着装。</div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🍽</span> 附近美食（文明路糖水街）</div>
+          <div class="food-item recommended">
+            <div class="food-name">百花甜品店 <span class="food-tag tag-sugar">糖水</span> <span class="food-tag tag-special">必去</span></div>
+            <div class="food-specialty">凤凰奶糊 / 双皮奶 / 龟苓膏 / 陈皮糖水</div>
+            <div class="food-detail">文明路210号 · 近30年老字号 · 人均19元</div>
+          </div>
+          <div class="food-item recommended">
+            <div class="food-name">玫瑰甜品 <span class="food-tag tag-sugar">糖水</span> <span class="food-tag tag-special">必去</span></div>
+            <div class="food-specialty">杏仁豆腐 / 凤凰奶糊 / 么么揸揸 / 马蹄沙</div>
+            <div class="food-detail">文明路218号 · 20多年手工糖水 · 人均10-17元 · 百花隔壁</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">达扬原味炖品 <span class="food-tag tag-soup">炖品</span></div>
+            <div class="food-specialty">椰子竹丝鸡汤 · 鲜到舌头打颤</div>
+            <div class="food-detail">步行5分钟 · 下午4点前售罄</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🚶</span> 前往下一站</div>
+          <div class="transport"><span class="arrow">→</span><span>步行约15分钟 → 粤海关（沿江边走）</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">✏️</span> 备注</div>
+          <textarea class="notes-area" data-station="3" placeholder="调整时间？添加想法..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="station-card" id="s4">
+    <div class="station-header" onclick="toggleCard('s4')">
+      <div class="station-num num-lw">4</div>
+      <div class="station-info">
+        <div class="station-name">粤海关 + 沙面 <span class="station-district district-lw">荔湾</span></div>
+        <div class="station-time">12:00 - 13:15 · 欧式建筑+江景</div>
+      </div>
+      <div class="station-toggle">▼</div>
+    </div>
+    <div class="station-body">
+      <div class="station-body-inner">
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🏛</span> 看什么</div>
+          <div class="tips"><strong>粤海关大楼</strong>：百年新古典主义建筑，"大钟楼"，拍照很出片。沿江西路，珠江边。<br><strong>沙面岛</strong>：步行5分钟过桥即到。欧式建筑群+古树，适合和妈妈慢慢散步拍照。</div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🍽</span> 附近美食（沙面岛内）</div>
+          <div class="food-item recommended">
+            <div class="food-name">白天鹅美食屋 <span class="food-tag tag-dessert">甜品</span> <span class="food-tag tag-special">推荐</span></div>
+            <div class="food-specialty">拿破仑 / 栗子蛋糕 / 草莓慕斯</div>
+            <div class="food-detail">沙面岛内 · 经典老牌酒店甜品屋 · 品质上乘 · 价格偏贵</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">小资甜品屋 <span class="food-tag tag-dessert">甜品</span></div>
+            <div class="food-specialty">蝶舞蛋糕（大红袍+海盐焦糖+芒果）/ 燕归来（糯米咸蛋黄）</div>
+            <div class="food-detail">沙面 · 逛累了歇脚</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">时令糖水 <span class="food-tag tag-sugar">糖水</span></div>
+            <div class="food-specialty">时令手工糖水</div>
+            <div class="food-detail">天成路与状元坊交叉口 · 本地人推荐</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🚶</span> 前往下一站</div>
+          <div class="transport"><span class="arrow">→</span><span>步行约15分钟 → 上下九步行街</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">✏️</span> 备注</div>
+          <textarea class="notes-area" data-station="4" placeholder="调整时间？添加想法..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="station-card" id="s5">
+    <div class="station-header" onclick="toggleCard('s5')">
+      <div class="station-num num-lw">5</div>
+      <div class="station-info">
+        <div class="station-name">上下九步行街 <span class="station-district district-lw">荔湾</span></div>
+        <div class="station-time">13:30 - 15:15 · 午饭+购物+特产</div>
+      </div>
+      <div class="station-toggle">▼</div>
+    </div>
+    <div class="station-body">
+      <div class="station-body-inner">
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🍜</span> 午饭</div>
+          <div class="food-item recommended">
+            <div class="food-name">猪脚饭 <span class="food-tag tag-snack">正餐</span> <span class="food-tag tag-special">你想吃的</span></div>
+            <div class="food-specialty">上下九周边巷子档口很多，找街坊多的进去</div>
+            <div class="food-detail">记得说"猪脚"不是"猪脚面" · 不吃面</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🍽</span> 附近美食</div>
+          <div class="food-item recommended">
+            <div class="food-name">南信牛奶甜品专家 <span class="food-tag tag-sugar">糖水</span> <span class="food-tag tag-special">必去</span></div>
+            <div class="food-specialty">姜汁撞奶（现冲3分钟凝固）/ 双皮奶 / 椰汁马蹄爽</div>
+            <div class="food-detail">上下九骑楼内 · 近90年老字号 · 人均20元</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">阿婆牛杂 <span class="food-tag tag-snack">小吃</span></div>
+            <div class="food-specialty">牛杂（软烂入味）/ 萝卜（吸饱汤汁）</div>
+            <div class="food-detail">文昌南路 · 路边摊老字号 · 人均15元</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">林林牛杂屋 <span class="food-tag tag-snack">小吃</span></div>
+            <div class="food-specialty">牛肠牛肺 / 酸萝卜解腻</div>
+            <div class="food-detail">十八甫南路36号 · 人均10元</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🥖</span> 面包店</div>
+          <div class="food-item recommended">
+            <div class="food-name">云蘑菇云 <span class="food-tag tag-bread">手作面包</span> <span class="food-tag tag-special">推荐</span></div>
+            <div class="food-specialty">手作面包 / 西点</div>
+            <div class="food-detail">宝源路82号 · 长寿路D1口步行490米 · "广州阿姨都下手" · 人均20元</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">jiangjiang手作蛋糕店 <span class="food-tag tag-bread">手作蛋糕</span></div>
+            <div class="food-specialty">黄金椰奶盖芝士蛋糕</div>
+            <div class="food-detail">老西关 · 绿植+猫咪主题（5只猫）</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🎁</span> 特产手信</div>
+          <div class="shop-item">
+            <div class="shop-name">皇上皇</div>
+            <div class="shop-products">腊肠 · 真空包装好带</div>
+            <div class="shop-detail">上下九 · 老字号 · 30-80元/包</div>
+          </div>
+          <div class="shop-item">
+            <div class="shop-name">莲香楼</div>
+            <div class="shop-products">鸡仔饼 · 老婆饼 · 莲蓉月饼</div>
+            <div class="shop-detail">上下九 · 百年老字号</div>
+          </div>
+          <div class="shop-item">
+            <div class="shop-name">诚志饼家</div>
+            <div class="shop-products">鸡仔饼 · 老婆饼 · 核桃酥</div>
+            <div class="shop-detail">上下九 · 比莲香楼更本地 · 街坊常买</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🛍</span> 服装购物</div>
+          <div class="tips">上下九以零售为主，价格亲民，可以给妈妈挑衣服。也有鞋店，比纯批发市场体验好。</div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🚶</span> 前往下一站</div>
+          <div class="transport"><span class="arrow">→</span><span>地铁1号线 长寿路站 → 公园前换2号线 → 北京路站 · 约15分钟</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">✏️</span> 备注</div>
+          <textarea class="notes-area" data-station="5" placeholder="想买什么？调整时间？添加想法..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="station-card" id="s6">
+    <div class="station-header" onclick="toggleCard('s6')">
+      <div class="station-num num-yx">6</div>
+      <div class="station-info">
+        <div class="station-name">大佛寺 + 北京路 <span class="station-district district-yx">越秀</span></div>
+        <div class="station-time">15:30 - 17:00 · 古寺+步行街</div>
+      </div>
+      <div class="station-toggle">▼</div>
+    </div>
+    <div class="station-body">
+      <div class="station-body-inner">
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🏛</span> 看什么</div>
+          <div class="tips"><strong>大佛寺</strong>：藏在闹市的千年古寺，晚上亮灯后金碧辉煌如"小故宫"。<br><strong>北京路步行街</strong>：千年古道遗址（玻璃地面下可见），逛街+吃+买。</div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🍽</span> 附近美食</div>
+          <div class="food-item recommended">
+            <div class="food-name">五代同糖 <span class="food-tag tag-sugar">糖水</span> <span class="food-tag tag-special">必去</span></div>
+            <div class="food-specialty">双皮奶 / 芒果雪耳 / 冰糖木瓜雪耳 / 椰香榴莲</div>
+            <div class="food-detail">惠福东路590号 · 大佛寺正对面 · 17年老字号 · 人均25元</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">玫瑰甜品 <span class="food-tag tag-sugar">糖水</span></div>
+            <div class="food-specialty">杏仁豆腐 / 凤凰奶糊 / 么么揸揸（眉豆腰豆香芋西米）</div>
+            <div class="food-detail">文明路218号 · 20多年手工糖水 · 人均10-17元</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">糖拾壹手工糖水 <span class="food-tag tag-sugar">糖水</span></div>
+            <div class="food-specialty">手工糖水 / 甜品</div>
+            <div class="food-detail">惠福东路451号 · 人均30元+ · 下午4点前避开排队</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🥖</span> 面包店</div>
+          <div class="food-item recommended">
+            <div class="food-name">希子手作面包 <span class="food-tag tag-bread">手作面包</span> <span class="food-tag tag-special">必去</span></div>
+            <div class="food-specialty">小米辣紫苏恰巴塔 / 现烤欧包系列</div>
+            <div class="food-detail">北京路 · 均价15+元 · 性价比极高 · 适合手作干净风格</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🎁</span> 特产手信</div>
+          <div class="shop-item">
+            <div class="shop-name">赞记</div>
+            <div class="shop-products">鸡仔饼（南乳风味正宗）/ 原只菠萝冻 / 古法龟苓膏</div>
+            <div class="shop-detail">北京路 · 一楼手信二楼糖水 · 包装精美</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🚶</span> 前往下一站</div>
+          <div class="transport"><span class="arrow">→</span><span>地铁2号线 公园前→广州火车站（2站约8分钟）→ D出口 → APM</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">✏️</span> 备注</div>
+          <textarea class="notes-area" data-station="6" placeholder="调整时间？添加想法..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="station-card" id="s7">
+    <div class="station-header" onclick="toggleCard('s7')">
+      <div class="station-num num-yx">7</div>
+      <div class="station-info">
+        <div class="station-name">APM时代国际 <span class="station-district district-yx">越秀</span></div>
+        <div class="station-time">17:15 - 18:30 · 服装+鞋子 ⚠️ 19:00关门</div>
+      </div>
+      <div class="station-toggle">▼</div>
+    </div>
+    <div class="station-body">
+      <div class="station-body-inner">
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🛍</span> 逛什么</div>
+          <div class="tips">
+            中韩原创设计师服装城，<strong>可零售，支持单件买</strong>。<br><br>
+            <strong>B1 鞋城</strong> — 有鞋子！<br>
+            <strong>1F 高性价比服饰</strong> — 打底衫100元/3件<br>
+            <strong>2F 韩国品牌</strong> — 环境精致好拍照<br>
+            <strong>3F 新势力女装</strong><br>
+            <strong>5F 男装</strong><br><br>
+            卫衣50元/件，裤子100元左右
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="tips" style="background:#FFF8E1;color:#795548;"><strong>⚠️ 19:00关门</strong>，重点逛B1鞋城和1-2F，约1小时15分钟。</div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">📍</span> 地址</div>
+          <div class="transport"><span class="arrow">→</span><span>越秀区站南路15号（广州火车站旁）· 地铁2/5号线 广州火车站 D出口</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🚶</span> 前往下一站</div>
+          <div class="transport"><span class="arrow">→</span><span>地铁5号线 广州火车站→珠江新城 → 步行/APM线 → 广州塔 · 约25分钟</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">✏️</span> 备注</div>
+          <textarea class="notes-area" data-station="7" placeholder="想重点买什么？调整时间？添加想法..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="station-card" id="s8">
+    <div class="station-header" onclick="toggleCard('s8')">
+      <div class="station-num num-hz">8</div>
+      <div class="station-info">
+        <div class="station-name">广州塔夜景 <span class="station-district district-hz">海珠</span></div>
+        <div class="station-time">19:00 - 20:30 · 日落后亮灯</div>
+      </div>
+      <div class="station-toggle">▼</div>
+    </div>
+    <div class="station-body">
+      <div class="station-body-inner">
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🌃</span> 看什么</div>
+          <div class="tips">5月日落约19:10，塔灯约19:30亮。花城广场/海心沙角度最好。不用登塔，地面看夜景免费且更出片。珠江夜风很舒服，和妈妈慢慢走走。</div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🍽</span> 附近美食</div>
+          <div class="food-item recommended">
+            <div class="food-name">自许·广府养生糖水 <span class="food-tag tag-sugar">糖水</span> <span class="food-tag tag-special">推荐</span></div>
+            <div class="food-specialty">娟姗鲜奶大满贯 / 桃胶莲子南瓜羹 / 杨枝甘露</div>
+            <div class="food-detail">广州塔广场内 · "像自家做的"不太甜 · 人均24元</div>
+          </div>
+          <div class="food-item">
+            <div class="food-name">魅莲·新中式糖水 <span class="food-tag tag-sugar">糖水</span></div>
+            <div class="food-specialty">娟姗鲜奶大满贯 / 杨枝甘露</div>
+            <div class="food-detail">步行8分钟 · 居民区内 · 多为当地人</div>
+          </div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">🚄</span> 返回深圳</div>
+          <div class="transport"><span class="arrow">→</span><span>地铁3号线 广州塔站→广州南站 → 高铁回深圳 · 约1.5小时 · 预计22:00到家</span></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-title"><span class="icon">✏️</span> 备注</div>
+          <textarea class="notes-area" data-station="8" placeholder="调整时间？添加想法..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="souvenir-section">
+  <h2>🎁 特产手信汇总</h2>
+  <div class="tips" style="margin-bottom:10px;">上下九和北京路均可购买，无需绕路。建议统一采购。</div>
+  <div class="souvenir-grid">
+    <div class="souvenir-card">
+      <div class="s-name">皇上皇腊肠</div>
+      <div class="s-product">真空包装 · 好存储不沉</div>
+      <div class="s-where">上下九</div>
+      <div class="s-price">30-80元/包</div>
+    </div>
+    <div class="souvenir-card">
+      <div class="s-name">莲香楼鸡仔饼</div>
+      <div class="s-product">百年老字号 · 经典手信</div>
+      <div class="s-where">上下九/北京路</div>
+      <div class="s-price">15-30元/盒</div>
+    </div>
+    <div class="souvenir-card">
+      <div class="s-name">诚志饼家鸡仔饼</div>
+      <div class="s-product">更本地 · 街坊常买</div>
+      <div class="s-where">上下九</div>
+      <div class="s-price">15-25元/盒</div>
+    </div>
+    <div class="souvenir-card">
+      <div class="s-name">赞记鸡仔饼</div>
+      <div class="s-product">南乳风味正宗 · 包装精美</div>
+      <div class="s-where">北京路</div>
+      <div class="s-price">20-35元/盒</div>
+    </div>
+    <div class="souvenir-card">
+      <div class="s-name">陶陶居老婆饼</div>
+      <div class="s-product">酥皮 · 甜而不腻</div>
+      <div class="s-where">上下九/北京路</div>
+      <div class="s-price">20-40元/盒</div>
+    </div>
+    <div class="souvenir-card">
+      <div class="s-name">赞记古法龟苓膏</div>
+      <div class="s-product">即食 · 消暑去火</div>
+      <div class="s-where">北京路</div>
+      <div class="s-price">15-25元</div>
+    </div>
+  </div>
+</div>
+
+<div class="submit-bar">
+  <button class="btn-expand" onclick="toggleAll()">展开/折叠全部</button>
+  <button class="btn-submit" onclick="submitEdits()">提交修改</button>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-content">
+    <h3>你的修改内容</h3>
+    <p style="font-size:13px;color:#666;margin-bottom:10px;">复制以下内容，发到对话中，我会根据修改调整方案：</p>
+    <div class="edit-summary" id="editSummary"></div>
+    <div class="modal-actions">
+      <button class="btn-close" onclick="closeModal()">关闭</button>
+      <button class="btn-copy" onclick="copyEdits()">复制内容</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleCard(id) {
+  document.getElementById(id).classList.toggle('expanded');
+}
+let allExpanded = true;
+function toggleAll() {
+  allExpanded = !allExpanded;
+  document.querySelectorAll('.station-card').forEach(card => {
+    card.classList.toggle('expanded', allExpanded);
+  });
+}
+function submitEdits() {
+  let edits = [];
+  const names = {'1':'第1站·早餐','2':'第2站·陈家祠','3':'第3站·圣心大教堂','4':'第4站·粤海关+沙面','5':'第5站·上下九','6':'第6站·大佛寺+北京路','7':'第7站·APM','8':'第8站·广州塔'};
+  document.querySelectorAll('.notes-area').forEach(ta => {
+    if (ta.value.trim()) {
+      edits.push('【' + names[ta.getAttribute('data-station')] + '】\n' + ta.value.trim());
+    }
+  });
+  if (!edits.length) edits.push('（还没有写修改意见哦～在备注里写上想法再提交）');
+  document.getElementById('editSummary').textContent = '=== 广州一日游修改意见 ===\n\n' + edits.join('\n\n');
+  document.getElementById('modal').classList.add('active');
+}
+function closeModal() { document.getElementById('modal').classList.remove('active'); }
+function copyEdits() {
+  const text = document.getElementById('editSummary').textContent;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.btn-copy');
+      btn.textContent = '已复制'; setTimeout(() => { btn.textContent = '复制内容'; }, 1500);
+    });
+  } else {
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    const btn = document.querySelector('.btn-copy');
+    btn.textContent = '已复制'; setTimeout(() => { btn.textContent = '复制内容'; }, 1500);
+  }
+}
+document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+</script>
+
+</body>
+</html>
